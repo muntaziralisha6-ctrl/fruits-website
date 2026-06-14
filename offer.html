@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Fruitastic – Special Offers | Fresh Fruit Deals</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(145deg, #fffaf2 0%, #fff5e8 100%);
+      color: #2e2a24;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #fce6cf;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #f1a23d;
+      border-radius: 12px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 24px 0 16px;
+      border-bottom: 2px solid #ffdfb5;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.9rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #e34d2b, #fc9e2f);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      cursor: pointer;
+    }
+    .logo span {
+      font-size: 2rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #4c3b2b;
+      transition: 0.2s;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .nav-links a:hover {
+      color: #e65c1e;
+    }
+    .nav-links a.active {
+      color: #e65c1e;
+      border-bottom: 2px solid #f97316;
+      padding-bottom: 4px;
+    }
+    .cart-icon {
+      background: #fbe9d2;
+      padding: 8px 18px;
+      border-radius: 60px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .cart-icon:hover {
+      background: #f97316;
+      color: white;
+    }
+
+    /* offers hero */
+    .offers-hero {
+      background: linear-gradient(135deg, #fef3e8, #ffe8d4);
+      border-radius: 48px;
+      padding: 48px 40px;
+      margin: 40px 0 32px;
+      text-align: center;
+    }
+    .offers-hero h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #e34d2b, #f97316);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 12px;
+    }
+    .offers-hero p {
+      font-size: 1.1rem;
+      color: #5c4c38;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .timer-badge {
+      background: #c2410c;
+      color: white;
+      display: inline-block;
+      padding: 8px 24px;
+      border-radius: 60px;
+      font-weight: 600;
+      margin-top: 24px;
+      font-size: 0.9rem;
+    }
+
+    /* offer cards grid */
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin: 48px 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-title span {
+      font-size: 2rem;
+    }
+    .offers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 32px;
+      margin-bottom: 48px;
+    }
+    .offer-card {
+      background: white;
+      border-radius: 36px;
+      overflow: hidden;
+      border: 1px solid #ffefdc;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+    }
+    .offer-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 40px -16px rgba(249,115,22,0.25);
+      border-color: #ffe0c0;
+    }
+    .offer-badge {
+      background: #f97316;
+      color: white;
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-block;
+      margin: 20px 20px 0;
+    }
+    .offer-icon {
+      font-size: 4rem;
+      text-align: center;
+      padding: 20px 0 10px;
+    }
+    .offer-card h3 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      text-align: center;
+      margin: 8px 0;
+    }
+    .offer-desc {
+      text-align: center;
+      color: #7e6348;
+      padding: 0 20px;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+    .offer-price {
+      text-align: center;
+      margin: 16px 0;
+    }
+    .old-price {
+      font-size: 1.1rem;
+      color: #b28b65;
+      text-decoration: line-through;
+      margin-right: 12px;
+    }
+    .new-price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #f2691b;
+    }
+    .offer-btn {
+      display: block;
+      width: calc(100% - 40px);
+      margin: 0 20px 24px 20px;
+      background: #fef1e4;
+      border: none;
+      padding: 14px;
+      border-radius: 60px;
+      font-weight: 700;
+      color: #c2410c;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+    .offer-btn:hover {
+      background: #f97316;
+      color: white;
+    }
+
+    /* flash sale special */
+    .flash-sale {
+      background: linear-gradient(115deg, #ffedd5, #ffe2c4);
+      border-radius: 48px;
+      padding: 40px;
+      margin: 40px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+    .flash-text h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #c2410c;
+    }
+    .flash-text p {
+      margin-top: 12px;
+      color: #5c4c38;
+    }
+    .flash-price {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #f2691b;
+    }
+    .flash-btn {
+      background: #f97316;
+      border: none;
+      padding: 16px 40px;
+      border-radius: 60px;
+      font-weight: 800;
+      color: white;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    /* toast notification */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #2e7d32;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 48px;
+      font-weight: 500;
+      z-index: 1000;
+      animation: slideIn 0.3s ease;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    /* newsletter */
+    .newsletter {
+      background: linear-gradient(115deg, #ffedd5, #ffe2c4);
+      border-radius: 60px;
+      padding: 48px 40px;
+      text-align: center;
+      margin: 30px 0 50px;
+    }
+    .news-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      max-width: 500px;
+      margin: 20px auto 0;
+    }
+    .news-group input {
+      flex: 2;
+      padding: 16px 20px;
+      border-radius: 80px;
+      border: none;
+      background: white;
+      outline: none;
+    }
+    .news-group button {
+      background: #f97316;
+      border: none;
+      padding: 0 32px;
+      border-radius: 80px;
+      font-weight: 700;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* footer */
+    footer {
+      border-top: 1px solid #ffe0c0;
+      padding: 40px 0 32px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 30px;
+    }
+    .footer-col p {
+      color: #6b5a48;
+      max-width: 260px;
+      font-size: 0.85rem;
+      margin-top: 10px;
+    }
+    .footer-col h4 {
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .footer-col ul {
+      list-style: none;
+    }
+    .footer-col li {
+      margin-bottom: 8px;
+    }
+    .footer-col a {
+      text-decoration: none;
+      color: #4f3e2c;
+      cursor: pointer;
+    }
+    .copyright {
+      text-align: center;
+      padding: 24px 0 16px;
+      font-size: 0.8rem;
+      color: #b28b65;
+    }
+
+    @media (max-width: 760px) {
+      .offers-hero h1 { font-size: 1.8rem; }
+      .flash-sale { flex-direction: column; text-align: center; }
+      .nav-links { gap: 16px; justify-content: center; margin-top: 12px; }
+      .navbar { flex-direction: column; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- navbar -->
+  <div class="navbar">
+    <div class="logo" id="logoHome">
+      <span>🍍</span> Fruitastic
+    </div>
+    <div class="nav-links">
+      <a id="navHome">Home</a>
+      <a id="navShop">Shop</a>
+      <a id="navCart">Cart</a>
+      <a id="navOffers" class="active">Offers</a>
+      <a id="navFarmStory">Farm story</a>
+    </div>
+    <div class="cart-icon" id="cartIcon">
+      🛒 Cart <span id="cart-count">0</span>
+    </div>
+  </div>
+
+  <!-- offers hero -->
+  <div class="offers-hero">
+    <h1>🍍 Fresh Deals & Juicy Offers 🍑</h1>
+    <p>Limited-time discounts on your favorite fruits. Stock up on nature's candy!</p>
+    <div class="timer-badge">⏰ Flash sale ends in 2 days • 14:32:18</div>
+  </div>
+
+  <!-- offer cards grid -->
+  <div class="section-title">
+    <span>🔥</span> Hot this week
+    <span>🍓</span>
+  </div>
+  <div class="offers-grid" id="offersGrid"></div>
+
+  <!-- flash sale banner -->
+  <div class="flash-sale">
+    <div class="flash-text">
+      <h2>⚡ FLASH SALE ⚡</h2>
+      <p>Extra 20% off on all tropical fruits</p>
+      <div class="flash-price">$2.99 minimum</div>
+    </div>
+    <button class="flash-btn" id="flashSaleBtn">Shop tropical fruits →</button>
+  </div>
+
+  <!-- bundle deals -->
+  <div class="section-title">
+    <span>🎁</span> Fruit bundles & gift boxes
+    <span>🎀</span>
+  </div>
+  <div class="offers-grid" id="bundlesGrid"></div>
+
+  <!-- newsletter -->
+  <div class="newsletter">
+    <h3>🍍 Get exclusive offers first!</h3>
+    <p>Subscribe and get an instant 15% off coupon + early access to flash sales</p>
+    <div class="news-group">
+      <input type="email" id="newsEmail" placeholder="Your email address">
+      <button id="newsSubscribeBtn">Subscribe →</button>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <footer>
+    <div class="footer-col">
+      <div class="logo" style="font-size:1.4rem;">🍍 Fruitastic</div>
+      <p>From orchard to doorstep — ripe, organic, and full of flavor.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul><li><a id="footerShopLink">Shop all</a></li><li><a id="footerOffersLink">Offers</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul><li><a>FAQs</a></li><li><a>Delivery info</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul><li><a>Instagram</a></li><li><a>Facebook</a></li></ul>
+    </div>
+  </footer>
+  <div class="copyright">© 2026 Fruitastic — ripe happiness for everyone 🍉</div>
+</div>
+
+<script>
+  // -------------------- CART MANAGEMENT --------------------
+  let cart = [];
+
+  function loadCart() {
+    const stored = localStorage.getItem('fruitastic_cart');
+    if (stored) {
+      try {
+        cart = JSON.parse(stored);
+      } catch(e) { cart = []; }
+    }
+    if (!cart.length) {
+      cart = [
+        { id: 1, name: "Strawberry", emoji: "🍓", price: 5.49, quantity: 1, unit: "box" },
+        { id: 3, name: "Mango", emoji: "🥭", price: 4.99, quantity: 1, unit: "each" }
+      ];
+      saveCart();
+    }
+    updateCartBadge();
+  }
+
+  function saveCart() {
+    localStorage.setItem('fruitastic_cart', JSON.stringify(cart));
+    updateCartBadge();
+  }
+
+  function updateCartBadge() {
+    const total = cart.reduce((sum, i) => sum + i.quantity, 0);
+    const badge = document.getElementById('cart-count');
+    if (badge) badge.innerText = total;
+  }
+
+  function showToast(message) {
+    const existingToast = document.querySelector('.toast');
+    if (existingToast) existingToast.remove();
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.innerHTML = message;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 2500);
+  }
+
+  function addToCartFromOffer(fruit) {
+    const existing = cart.find(i => i.id === fruit.id);
+    if (existing) {
+      existing.quantity += 1;
+    } else {
+      cart.push({ ...fruit, quantity: 1 });
+    }
+    saveCart();
+    showToast(`🍍 ${fruit.name} added to cart!`);
+  }
+
+  // -------------------- OFFERS DATA --------------------
+  const hotOffers = [
+    { id: 101, name: "Strawberry", emoji: "🍓", originalPrice: 6.99, offerPrice: 4.99, discount: "29% OFF", desc: "Sweet organic strawberries", unit: "box" },
+    { id: 102, name: "Blueberry", emoji: "🫐", originalPrice: 7.49, offerPrice: 5.29, discount: "29% OFF", desc: "Antioxidant-rich superfood", unit: "punnet" },
+    { id: 103, name: "Mango", emoji: "🥭", originalPrice: 5.99, offerPrice: 3.99, discount: "33% OFF", desc: "Golden, fiberless & sweet", unit: "each" },
+    { id: 104, name: "Avocado", emoji: "🥑", originalPrice: 3.99, offerPrice: 2.49, discount: "38% OFF", desc: "Creamy & nutritious", unit: "each" },
+    { id: 105, name: "Pineapple", emoji: "🍍", originalPrice: 4.99, offerPrice: 3.49, discount: "30% OFF", desc: "Sweet & tangy tropical", unit: "each" }
+  ];
+
+  const bundles = [
+    { id: 201, name: "Berry Bliss Box", emoji: "🍓🫐", originalPrice: 24.99, offerPrice: 18.99, discount: "24% OFF", desc: "Mix of strawberries & blueberries", items: ["Strawberry", "Blueberry"] },
+    { id: 202, name: "Tropical Punch Pack", emoji: "🥭🍍🥝", originalPrice: 19.99, offerPrice: 14.99, discount: "25% OFF", desc: "Mango, pineapple & kiwi combo", items: ["Mango", "Pineapple", "Kiwi"] },
+    { id: 203, name: "Citrus Burst", emoji: "🍊🍋", originalPrice: 12.99, offerPrice: 9.49, discount: "27% OFF", desc: "Fresh oranges & lemons", items: ["Orange"] }
+  ];
+
+  const fruitCatalog = [
+    { id: 1, name: "Strawberry", emoji: "🍓", price: 5.49, unit: "box" },
+    { id: 2, name: "Blueberry", emoji: "🫐", price: 6.29, unit: "punnet" },
+    { id: 3, name: "Mango", emoji: "🥭", price: 4.99, unit: "each" },
+    { id: 4, name: "Pineapple", emoji: "🍍", price: 3.99, unit: "each" },
+    { id: 5, name: "Orange", emoji: "🍊", price: 3.49, unit: "bag" },
+    { id: 6, name: "Avocado", emoji: "🥑", price: 2.99, unit: "each" },
+    { id: 7, name: "Kiwi", emoji: "🥝", price: 4.79, unit: "4-pack" }
+  ];
+
+  function renderOffers() {
+    const grid = document.getElementById('offersGrid');
+    if (!grid) return;
+
+    grid.innerHTML = hotOffers.map(offer => `
+      <div class="offer-card">
+        <div class="offer-badge">🔥 ${offer.discount}</div>
+        <div class="offer-icon">${offer.emoji}</div>
+        <h3>${offer.name}</h3>
+        <div class="offer-desc">${offer.desc}</div>
+        <div class="offer-price">
+          <span class="old-price">$${offer.originalPrice.toFixed(2)}</span>
+          <span class="new-price">$${offer.offerPrice.toFixed(2)}</span>
+        </div>
+        <button class="offer-btn" data-name="${offer.name}" data-price="${offer.offerPrice}">🛒 Add to cart - Save $${(offer.originalPrice - offer.offerPrice).toFixed(2)}</button>
+      </div>
+    `).join('');
+
+    document.querySelectorAll('.offer-card .offer-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const name = btn.getAttribute('data-name');
+        const price = parseFloat(btn.getAttribute('data-price'));
+        const fruit = fruitCatalog.find(f => f.name === name);
+        if (fruit) {
+          addToCartFromOffer({ ...fruit, price: price });
+        }
+      });
+    });
+  }
+
+  function renderBundles() {
+    const grid = document.getElementById('bundlesGrid');
+    if (!grid) return;
+
+    grid.innerHTML = bundles.map(bundle => `
+      <div class="offer-card">
+        <div class="offer-badge">🎁 ${bundle.discount}</div>
+        <div class="offer-icon">${bundle.emoji}</div>
+        <h3>${bundle.name}</h3>
+        <div class="offer-desc">${bundle.desc}</div>
+        <div class="offer-price">
+          <span class="old-price">$${bundle.originalPrice.toFixed(2)}</span>
+          <span class="new-price">$${bundle.offerPrice.toFixed(2)}</span>
+        </div>
+        <button class="bundle-btn" data-name="${bundle.name}">🎁 Add bundle to cart</button>
+      </div>
+    `).join('');
+
+    document.querySelectorAll('.bundle-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const bundleName = btn.getAttribute('data-name');
+        const bundle = bundles.find(b => b.name === bundleName);
+        if (bundle) {
+          bundle.items.forEach(itemName => {
+            const fruit = fruitCatalog.find(f => f.name === itemName);
+            if (fruit) {
+              addToCartFromOffer(fruit);
+            }
+          });
+          showToast(`🎁 ${bundleName} added to cart!`);
+        }
+      });
+    });
+  }
+
+  // -------------------- NAVIGATION --------------------
+  function navigateTo(page) {
+    if (page === 'home') {
+      window.location.href = 'index.html';
+    } else if (page === 'shop') {
+      window.location.href = 'index.html';
+    } else if (page === 'cart') {
+      window.location.href = 'index.html';
+    } else if (page === 'offers') {
+      // already on offers page
+    } else if (page === 'farm') {
+      showToast("🌱 From our family farm to your table — since 2022");
+    }
+  }
+
+  function bindNavListeners() {
+    document.getElementById('navHome')?.addEventListener('click', (e) => { e.preventDefault(); navigateTo('home'); });
+    document.getElementById('navShop')?.addEventListener('click', (e) => { e.preventDefault(); navigateTo('shop'); });
+    document.getElementById('navCart')?.addEventListener('click', (e) => { e.preventDefault(); navigateTo('cart'); });
+    document.getElementById('navOffers')?.addEventListener('click', (e) => { e.preventDefault(); navigateTo('offers'); });
+    document.getElementById('navFarmStory')?.addEventListener('click', (e) => { e.preventDefault(); navigateTo('farm'); });
+    document.getElementById('logoHome')?.addEventListener('click', () => navigateTo('home'));
+    document.getElementById('cartIcon')?.addEventListener('click', () => navigateTo('cart'));
+    document.getElementById('footerShopLink')?.addEventListener('click', () => navigateTo('shop'));
+    document.getElementById('footerOffersLink')?.addEventListener('click', () => navigateTo('offers'));
+  }
+
+  function initFlashSale() {
+    const flashBtn = document.getElementById('flashSaleBtn');
+    if (flashBtn) {
+      flashBtn.addEventListener('click', () => {
+        const tropicalFruits = fruitCatalog.filter(f => ['Mango', 'Pineapple', 'Avocado', 'Kiwi'].includes(f.name));
+        tropicalFruits.forEach(fruit => addToCartFromOffer(fruit));
+        showToast(`⚡ Added ${tropicalFruits.length} tropical fruits with flash sale discount!`);
+      });
+    }
+  }
+
+  function initNewsletter() {
+    const subBtn = document.getElementById('newsSubscribeBtn');
+    const emailInput = document.getElementById('newsEmail');
+    if (subBtn) {
+      subBtn.addEventListener('click', () => {
+        const email = emailInput.value.trim();
+        if (email && email.includes('@') && email.includes('.')) {
+          showToast(`🍍 15% off coupon sent to ${email}`);
+          emailInput.value = '';
+        } else {
+          showToast("Please enter a valid email");
+        }
+      });
+    }
+  }
+
+  loadCart();
+  renderOffers();
+  renderBundles();
+  bindNavListeners();
+  initFlashSale();
+  initNewsletter();
+</script>
+</body>
+</html>

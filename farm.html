@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Fruitastic – Our Farm Story | Fresh from the Orchard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(145deg, #fffaf2 0%, #fff5e8 100%);
+      color: #2e2a24;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #fce6cf;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #f1a23d;
+      border-radius: 12px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* navbar - SAME AS INDEX.HTML */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 24px 0 16px;
+      border-bottom: 2px solid #ffdfb5;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.9rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #e34d2b, #fc9e2f);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      cursor: pointer;
+    }
+    .logo span {
+      font-size: 2rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #4c3b2b;
+      transition: 0.2s;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .nav-links a:hover {
+      color: #e65c1e;
+    }
+    .nav-links a.active {
+      color: #e65c1e;
+      border-bottom: 2px solid #f97316;
+      padding-bottom: 4px;
+    }
+    .cart-icon {
+      background: #fbe9d2;
+      padding: 8px 18px;
+      border-radius: 60px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .cart-icon:hover {
+      background: #f97316;
+      color: white;
+    }
+
+    /* farm story hero */
+    .farm-hero {
+      background: linear-gradient(135deg, #2e5a1e, #4a7c2e);
+      border-radius: 48px;
+      padding: 60px 40px;
+      margin: 40px 0 32px;
+      text-align: center;
+      color: white;
+    }
+    .farm-hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .farm-hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto;
+      opacity: 0.95;
+    }
+    .farm-hero .farm-icon {
+      font-size: 5rem;
+      margin-bottom: 20px;
+    }
+
+    /* story sections */
+    .story-section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 48px;
+      margin: 60px 0;
+      align-items: center;
+    }
+    .story-section.reverse {
+      flex-direction: row-reverse;
+    }
+    .story-text {
+      flex: 1;
+    }
+    .story-text h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #3a6b2f;
+    }
+    .story-text p {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #5c4c38;
+      margin-bottom: 16px;
+    }
+    .story-icon {
+      flex: 1;
+      font-size: 8rem;
+      text-align: center;
+      background: #fef3e8;
+      border-radius: 60px;
+      padding: 40px;
+    }
+
+    /* values grid */
+    .values-section {
+      background: white;
+      border-radius: 48px;
+      padding: 48px 40px;
+      margin: 48px 0;
+      text-align: center;
+    }
+    .values-section h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 40px;
+      color: #3a6b2f;
+    }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 32px;
+    }
+    .value-card {
+      text-align: center;
+      padding: 24px;
+    }
+    .value-icon {
+      font-size: 3rem;
+      margin-bottom: 16px;
+    }
+    .value-card h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .value-card p {
+      color: #7e6348;
+      font-size: 0.9rem;
+    }
+
+    /* team section */
+    .team-section {
+      margin: 60px 0;
+      text-align: center;
+    }
+    .team-section h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 40px;
+      color: #3a6b2f;
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 32px;
+    }
+    .team-card {
+      background: white;
+      border-radius: 36px;
+      padding: 28px 20px;
+      text-align: center;
+      border: 1px solid #ffefdc;
+      transition: 0.25s;
+      cursor: pointer;
+    }
+    .team-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 36px -12px rgba(0,0,0,0.1);
+    }
+    .team-avatar {
+      font-size: 4rem;
+      margin-bottom: 12px;
+    }
+    .team-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    .team-card p {
+      color: #f97316;
+      font-size: 0.85rem;
+      margin-top: 6px;
+    }
+
+    /* toast notification */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #2e7d32;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 48px;
+      font-weight: 500;
+      z-index: 1000;
+      animation: slideIn 0.3s ease;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    /* newsletter */
+    .newsletter {
+      background: linear-gradient(115deg, #ffedd5, #ffe2c4);
+      border-radius: 60px;
+      padding: 48px 40px;
+      text-align: center;
+      margin: 30px 0 50px;
+    }
+    .news-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      max-width: 500px;
+      margin: 20px auto 0;
+    }
+    .news-group input {
+      flex: 2;
+      padding: 16px 20px;
+      border-radius: 80px;
+      border: none;
+      background: white;
+      outline: none;
+    }
+    .news-group button {
+      background: #f97316;
+      border: none;
+      padding: 0 32px;
+      border-radius: 80px;
+      font-weight: 700;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* footer */
+    footer {
+      border-top: 1px solid #ffe0c0;
+      padding: 40px 0 32px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 30px;
+    }
+    .footer-col p {
+      color: #6b5a48;
+      max-width: 260px;
+      font-size: 0.85rem;
+      margin-top: 10px;
+    }
+    .footer-col h4 {
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .footer-col ul {
+      list-style: none;
+    }
+    .footer-col li {
+      margin-bottom: 8px;
+    }
+    .footer-col a {
+      text-decoration: none;
+      color: #4f3e2c;
+      cursor: pointer;
+    }
+    .copyright {
+      text-align: center;
+      padding: 24px 0 16px;
+      font-size: 0.8rem;
+      color: #b28b65;
+    }
+
+    @media (max-width: 760px) {
+      .farm-hero h1 { font-size: 2rem; }
+      .story-section { flex-direction: column; text-align: center; }
+      .story-section.reverse { flex-direction: column; }
+      .nav-links { gap: 16px; justify-content: center; margin-top: 12px; }
+      .navbar { flex-direction: column; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- navbar - SAME AS INDEX.HTML -->
+  <div class="navbar">
+    <div class="logo" id="logoHome">
+      <span>🍍</span> Fruitastic
+    </div>
+    <div class="nav-links">
+      <a id="navHome">Home</a>
+      <a id="navShop">Shop</a>
+      <a id="navCart">Cart</a>
+      <a id="navOffers">Offers</a>
+      <a id="navFarmStory" class="active">Farm story</a>
+    </div>
+    <div class="cart-icon" id="cartIcon">
+      🛒 Cart <span id="cart-count">0</span>
+    </div>
+  </div>
+
+  <!-- farm hero -->
+  <div class="farm-hero">
+    <div class="farm-icon">🌱🍎🌿</div>
+    <h1>Our Farm Story</h1>
+    <p>From our family farm to your table — grown with love, harvested with care</p>
+  </div>
+
+  <!-- story section 1 -->
+  <div class="story-section">
+    <div class="story-text">
+      <h2>🌳 Humble Beginnings</h2>
+      <p>In 2012, we started with just 5 acres of land and a dream — to grow the freshest, most flavorful fruits without harmful chemicals. What began as a small family orchard has grown into a community of passionate farmers dedicated to sustainable agriculture.</p>
+      <p>Today, we work with over 50 local farming families, all sharing the same commitment to organic practices and quality.</p>
+    </div>
+    <div class="story-icon">
+      🌳🍊
+    </div>
+  </div>
+
+  <!-- story section 2 (reverse) -->
+  <div class="story-section reverse">
+    <div class="story-text">
+      <h2>🌿 Sustainable Farming</h2>
+      <p>We believe that healthy soil grows healthy fruit. That's why we use only natural compost, crop rotation, and integrated pest management. No synthetic pesticides. No GMOs. Just pure, honest farming.</p>
+      <p>Our orchards are home to bees, butterflies, and birds — a thriving ecosystem that helps our fruits reach their full, delicious potential.</p>
+    </div>
+    <div class="story-icon">
+      🌿🐝🍓
+    </div>
+  </div>
+
+  <!-- story section 3 -->
+  <div class="story-section">
+    <div class="story-text">
+      <h2>🚜 Farm to Doorstep</h2>
+      <p>Fruits taste best when they're fresh. That's why we harvest within 24 hours of delivery. Our dedicated team picks each fruit at its peak ripeness, ensuring you get maximum flavor and nutrition.</p>
+      <p>From our tree to your table — no middlemen, no long storage. Just pure, sun-ripened happiness.</p>
+    </div>
+    <div class="story-icon">
+      🚜🍍🥭
+    </div>
+  </div>
+
+  <!-- values section -->
+  <div class="values-section">
+    <h2>💚 Our Core Values</h2>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon">🌍</div>
+        <h3>Eco-Friendly</h3>
+        <p>Zero-waste packaging and carbon-neutral delivery</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🤝</div>
+        <h3>Fair Trade</h3>
+        <p>Supporting local farmers with fair wages</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🍎</div>
+        <h3>100% Organic</h3>
+        <p>Certified organic — no synthetic chemicals ever</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">❤️</div>
+        <h3>Hand-Picked</h3>
+        <p>Every fruit selected with care and love</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- team section -->
+  <div class="team-section">
+    <h2>👨‍🌾 Meet Our Farmers</h2>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">👨‍🌾</div>
+        <h3>Carlos M.</h3>
+        <p>Mango & Avocado Specialist</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👩‍🌾</div>
+        <h3>Elena R.</h3>
+        <p>Berry & Citrus Grower</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">🌾</div>
+        <h3>The Johnson Family</h3>
+        <p>Stone Fruits & Apples</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">🍍</div>
+        <h3>Maria & Diego</h3>
+        <p>Tropical Fruits</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- newsletter -->
+  <div class="newsletter">
+    <h3>🍍 Get 15% off your first box</h3>
+    <p>Subscribe for farm updates, recipes & exclusive deals</p>
+    <div class="news-group">
+      <input type="email" id="newsEmail" placeholder="Your email address">
+      <button id="newsSubscribeBtn">Subscribe →</button>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <footer>
+    <div class="footer-col">
+      <div class="logo" style="font-size:1.4rem;">🍍 Fruitastic</div>
+      <p>From orchard to doorstep — ripe, organic, and full of flavor.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul><li><a id="footerShopLink">Shop all</a></li><li><a id="footerFarmLink">Farm story</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul><li><a>FAQs</a></li><li><a>Delivery info</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul><li><a>Instagram</a></li><li><a>Facebook</a></li></ul>
+    </div>
+  </footer>
+  <div class="copyright">© 2026 Fruitastic — ripe happiness for everyone 🍉</div>
+</div>
+
+<script>
+  // -------------------- CART MANAGEMENT --------------------
+  let cart = [];
+
+  function loadCart() {
+    const stored = localStorage.getItem('fruitastic_cart');
+    if (stored) {
+      try {
+        cart = JSON.parse(stored);
+      } catch(e) { cart = []; }
+    }
+    if (!cart.length) {
+      cart = [
+        { id: 1, name: "Strawberry", emoji: "🍓", price: 5.49, quantity: 1, unit: "box" },
+        { id: 3, name: "Mango", emoji: "🥭", price: 4.99, quantity: 1, unit: "each" }
+      ];
+      saveCart();
+    }
+    updateCartBadge();
+  }
+
+  function saveCart() {
+    localStorage.setItem('fruitastic_cart', JSON.stringify(cart));
+    updateCartBadge();
+  }
+
+  function updateCartBadge() {
+    const total = cart.reduce((sum, i) => sum + i.quantity, 0);
+    const badge = document.getElementById('cart-count');
+    if (badge) badge.innerText = total;
+  }
+
+  // TOAST NOTIFICATION (NO ALERTS)
+  function showToast(message) {
+    const existingToast = document.querySelector('.toast');
+    if (existingToast) existingToast.remove();
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.innerHTML = message;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 2500);
+  }
+
+  // -------------------- NAVIGATION (NO ALERTS) --------------------
+  function navigateTo(page) {
+    if (page === 'home') {
+      window.location.href = 'index.html';
+    } else if (page === 'shop') {
+      window.location.href = 'index.html';
+    } else if (page === 'cart') {
+      window.location.href = 'index.html';
+    } else if (page === 'offers') {
+      window.location.href = 'offer.html';
+    } else if (page === 'farm') {
+      // already on farm page
+    }
+  }
+
+  function bindNavListeners() {
+    document.getElementById('navHome')?.addEventListener('click', (e) => { e.preventDefault(); navigateTo('home'); });
+    document.getElementById('navShop')?.addEventListener('click', (e) => { e.preventDefault(); navigateTo('shop'); });
+    document.getElementById('navCart')?.addEventListener('click', (e) => { e.preventDefault(); navigateTo('cart'); });
+    document.getElementById('navOffers')?.addEventListener('click', (e) => { e.preventDefault(); navigateTo('offers'); });
+    document.getElementById('navFarmStory')?.addEventListener('click', (e) => { e.preventDefault(); navigateTo('farm'); });
+    document.getElementById('logoHome')?.addEventListener('click', () => navigateTo('home'));
+    document.getElementById('cartIcon')?.addEventListener('click', () => navigateTo('cart'));
+    document.getElementById('footerShopLink')?.addEventListener('click', () => navigateTo('shop'));
+    document.getElementById('footerFarmLink')?.addEventListener('click', () => navigateTo('farm'));
+  }
+
+  // NEWSLETTER (TOAST, NO ALERT)
+  function initNewsletter() {
+    const subBtn = document.getElementById('newsSubscribeBtn');
+    const emailInput = document.getElementById('newsEmail');
+    if (subBtn) {
+      subBtn.addEventListener('click', () => {
+        const email = emailInput.value.trim();
+        if (email && email.includes('@') && email.includes('.')) {
+          showToast(`🍍 15% off coupon sent to ${email}`);
+          emailInput.value = '';
+        } else {
+          showToast("Please enter a valid email");
+        }
+      });
+    }
+  }
+
+  // TEAM CARDS - show toast on click (NO ALERT)
+  function initTeamCards() {
+    const teamCards = document.querySelectorAll('.team-card');
+    teamCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const name = card.querySelector('h3')?.innerText || 'our farmer';
+        showToast(`🌱 Meet ${name} - Ask us about their story!`);
+      });
+    });
+  }
+
+  loadCart();
+  bindNavListeners();
+  initNewsletter();
+  initTeamCards();
+</script>
+</body>
+</html>
